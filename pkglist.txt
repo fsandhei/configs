@@ -13,6 +13,7 @@ cmake
 conky
 cppcheck
 ctags
+discord
 dmenu
 docker
 docker-buildx
@@ -73,6 +74,7 @@ python
 python-pip
 python-requests
 ripgrep
+rofi
 shellcheck
 stow
 strace

@@ -104,6 +104,7 @@ myCustomKeys c = concat
       , ("M-S-g", run "Chromium"               "chromium")
       , ("M-S-u", run "Audio mixer (pavucontrol)" "pavucontrol")
       , ("M-S-b", run "Bluetooth (bluetuith)"  "alacritty -e bluetuith")
+      , ("M-p"  , run "Run rofi-dmenu"         "rofi -show run")
       ]
 
   , section "Screenshots (to clipboard)"
@@ -119,7 +120,9 @@ myCustomKeys c = concat
 
 -- Default bindings I don't want.
 myRemovedKeys :: [String]
-myRemovedKeys = ["M-S-p"] -- gmrun
+myRemovedKeys =
+   [ "M-S-p" -- gmrun
+   ]
 
 -- Everything shown in the help list: the still-active defaults, then mine.
 myKeys :: XConfig Layout -> Keys
@@ -134,7 +137,7 @@ myKeys c = filter (not . overridden . fst) (defaultKeysDescr c) ++ custom
 -- Show the keybinding list in dmenu (already a dependency; no xmessage needed).
 showKeybindingsDmenu :: Keys -> NamedAction
 showKeybindingsDmenu ks = addName "Show keybindings" . io $ do
-  h <- spawnPipe "dmenu -l 35 -p 'keybindings:'"
+  h <- spawnPipe "rofi -dmenu run -i -l 35 -p 'keybindings'"
   hPutStr h (unlines (showKm ks))
   hClose h
 
