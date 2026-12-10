@@ -18,6 +18,8 @@ local path_prepends=(
    $HOME/.cargo/bin
    $VCPKG_ROOT
    $HOME/go/bin
+   "/usr/local/go/bin"
+   "$(go env GOPATH)/bin"
 )
 
 path=($path_prepends $path)
@@ -28,8 +30,6 @@ fi
 
 export SSH_ENV="$HOME/.ssh/environment"
 
-export PATH="/usr/local/go/bin:$PATH"
-export PATH="$(go env GOPATH)/bin:$PATH"
 export CARGO_NET_GIT_FETCH_WITH_CLI=true
 
 # Starts ssh-agent by writing the output of ssh-agent into a file determined by $SSH_ENV
